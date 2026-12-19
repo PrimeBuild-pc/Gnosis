@@ -175,8 +175,8 @@ async def run(
             for channel_id in allowed:
                 channel = self.get_channel(channel_id)
                 if isinstance(channel, (discord.TextChannel, discord.Thread)):
-                    async for message in channel.history(limit=backfill_limit):
-                        await self.collect(message)
+                    async for history_message in channel.history(limit=backfill_limit):
+                        await self.collect(history_message)
             # Read-all servers: catch up on history the bot can read.
             for guild in self.guilds:
                 for channel in guild.text_channels:
@@ -188,8 +188,8 @@ async def run(
                     ):
                         continue
                     try:
-                        async for message in channel.history(limit=backfill_limit):
-                            await self.collect(message)
+                        async for history_message in channel.history(limit=backfill_limit):
+                            await self.collect(history_message)
                     except discord.HTTPException:
                         log.warning("Discord: history unavailable for channel %s", channel.id)
 
