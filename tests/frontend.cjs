@@ -126,9 +126,10 @@ const submitEvent = {preventDefault() {}};
 (async () => {
   // Saved preferences win, region tags normalize, and browser preferences are tried in order.
   for (const [options, expected] of [
-    [{}, 'en'], [{language: 'fr'}, 'en'], [{language: 'it-IT'}, 'it'],
-    [{languages: ['fr-FR', 'es-MX', 'it']}, 'es'],
-    [{languages: ['zh-Hant-TW', 'en']}, 'zh'],
+    [{}, 'en'], [{language: 'da'}, 'en'], [{language: 'fr'}, 'fr'], [{language: 'it-IT'}, 'it'],
+    [{languages: ['da-DK', 'es-MX', 'it']}, 'es'],
+    [{languages: ['zh-Hant-TW', 'en']}, 'zh-TW'], [{languages: ['zh-HK']}, 'zh-TW'], [{languages: ['zh-SG']}, 'zh'],
+    [{languages: ['pt-PT']}, 'pt-BR'], [{languages: ['iw-IL']}, 'he'], [{languages: ['in']}, 'id'],
     [{saved: 'ru', languages: ['it']}, 'ru'],
     [{saved: 'IT_it', languages: ['es']}, 'it'],
     [{saved: 'unsupported', languages: ['ru-RU']}, 'ru'],
@@ -142,8 +143,8 @@ const submitEvent = {preventDefault() {}};
   const h = harness();
   h.load('ui.js'); h.load('modules.js');
   const dictionaries = h.evaluate('I18N');
-  assert.deepEqual(Object.keys(dictionaries).sort(), ['en', 'es', 'it', 'ru', 'zh']);
-  assert.equal(h.evaluate('LANGUAGES.length'), 5);
+  assert.deepEqual(Object.keys(dictionaries).sort(), 'ar de en es fa fr he hu id it ja ko pl pt-BR ru tr uk vi zh zh-TW'.split(' '));
+  assert.equal(h.evaluate('LANGUAGES.length'), 20);
   const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
   for (const [locale, dictionary] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(dictionary).sort(), Object.keys(dictionaries.en).sort(), `${locale}: key parity`);
@@ -175,6 +176,7 @@ const submitEvent = {preventDefault() {}};
   assert.equal(blocked.evaluate('currentLanguage'), 'zh');
   for (const locale of Object.keys(dictionaries)) {
     h.evaluate(`setLanguage('${locale}')`);
+    assert.equal(h.document.documentElement.dir, ['ar', 'fa', 'he'].includes(locale) ? 'rtl' : 'ltr', locale);
     const date = '2026-02-03T14:05:06Z';
     assert.equal(h.evaluate(`formatDate('${date}')`), new Date(date).toLocaleString(locale));
     assert.equal(h.evaluate(`formatDate('${date}', true)`), new Date(date).toLocaleDateString(locale));
@@ -345,7 +347,7 @@ const submitEvent = {preventDefault() {}};
     assert.equal(draft.value, 'Keep this draft');
     assert.equal(languagePicker.value, 'es');
     assert.equal(languagePicker.attrs['aria-label'], dictionaries.es['language.label']);
-    assert.equal(languagePicker.children.length, 5);
+    assert.equal(languagePicker.children.length, 20);
 
     // Workspace selection survives blocked storage, locale updates and picker reloads.
     const workspacePicker = shell.document.getElementById('workspace-select');
@@ -384,5 +386,5 @@ const submitEvent = {preventDefault() {}};
   const scripts = fs.readdirSync(staticDir).filter(file => file.endsWith('.js'));
   const loaded = [...html.matchAll(/<script\b[^>]*\bsrc="\/([^"/]+\.js)"/g)].map(match => match[1]);
   assert.deepEqual(scripts.sort(), loaded.sort());
-  console.log('frontend contracts and i18n (en, it, es, ru, zh): OK');
+  console.log('frontend contracts and i18n (20 languages): OK');
 })().catch(error => { console.error(error); process.exitCode = 1; });

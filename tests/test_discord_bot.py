@@ -165,8 +165,9 @@ def test_provider_error_does_not_expose_details(command_harness):
         (collector.discord.Locale.spain_spanish, "es"),
         (collector.discord.Locale.russian, "ru"),
         (collector.discord.Locale.chinese, "zh"),
-        (collector.discord.Locale.taiwan_chinese, "zh"),
-        (collector.discord.Locale.german, "en"),
+        (collector.discord.Locale.taiwan_chinese, "zh-TW"),
+        (collector.discord.Locale.german, "de"),
+        (collector.discord.Locale.danish, "en"),
     ],
 )
 def test_ask_uses_interaction_locale_without_changing_scope(command_harness, locale, expected):

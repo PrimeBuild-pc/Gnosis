@@ -61,8 +61,11 @@ audience. Do not use a broad group as an admin destination.
 
 ## Interactive languages
 
-Discord and Telegram bot responses support English (`en`), Italian (`it`), Spanish (`es`),
-Russian (`ru`), and Chinese (`zh`). The interaction/user locale selects a supported language,
+Discord and Telegram bot responses support English (`en`), Tiếng Việt (`vi`), 繁體中文 (`zh-TW`), 简体中文 (`zh`),
+Русский (`ru`), Français (`fr`), Deutsch (`de`), עברית (`he`), 한국어 (`ko`), Español (`es`),
+日本語 (`ja`), Polski (`pl`), Português (Brasil) (`pt-BR`), Türkçe (`tr`), العربية (`ar`),
+Bahasa Indonesia (`id`), Italiano (`it`), فارسی (`fa`), Magyar (`hu`), and Українська (`uk`).
+Discord has no Hebrew, Arabic, or Persian client language, so those three apply to the dashboard and Telegram. The interaction/user locale selects a supported language,
 with English as fallback; the request locale controls RAG answer generation. The dashboard
 uses browser negotiation and a saved language preference. Operator CLI/installer output is
 English-only. Archived digests are shown in their original generation language, not translated

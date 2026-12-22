@@ -146,7 +146,6 @@ window.addEventListener('hashchange', () => { renderRail(); renderModule(); });
 // ---------------------------------------------------------------- startup
 
 (async () => {
-  document.documentElement.lang = currentLanguage;
   applyTranslations();
   await Shell.reloadReadiness();
   await Shell.reloadWorkspaces();
