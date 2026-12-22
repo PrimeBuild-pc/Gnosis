@@ -102,6 +102,7 @@ const field = ({id, labelKey, helpKey, value = '', secret = false, placeholder =
 
   const input = el('input', {id});
   input.dataset.key = id.replace(/^config-/, '');
+  input.dir = 'auto';
   input.placeholder = placeholder || value || '—';
   if (secret) { input.type = 'password'; input.autocomplete = 'new-password'; }
   if (helpKey) input.setAttribute('aria-describedby', help.id);

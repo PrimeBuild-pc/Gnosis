@@ -1265,11 +1265,17 @@ const LANGUAGES = [
   ['it', 'Italiano'],
   ['es', 'Español'],
   ['ru', 'Русский'],
-  ['zh', '中文'],
+  ['zh', '简体中文'],
 ];
 
+// Legacy ISO codes and regional variants that map to the one translation we ship.
+const LANGUAGE_ALIASES = new Map([['iw', 'he'], ['in', 'id'], ['pt', 'pt-BR']]);
 const supportedLanguage = value => {
-  const code = typeof value === 'string' ? value.toLowerCase().split(/[-_]/)[0] : '';
+  if (typeof value !== 'string') return null;
+  const [language, ...rest] = value.toLowerCase().split(/[-_]/);
+  const traditional = language === 'zh' && !rest.includes('hans')
+    && rest.some(part => ['hant', 'tw', 'hk', 'mo'].includes(part));
+  const code = traditional ? 'zh-TW' : LANGUAGE_ALIASES.get(language) || language;
   return Object.hasOwn(I18N, code) ? code : null;
 };
 
@@ -1283,7 +1289,11 @@ const savedLanguage = readPreference('gnosis-lang');
 const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
 let currentLanguage = supportedLanguage(savedLanguage)
   || browserLanguages.map(supportedLanguage).find(Boolean) || 'en';
-document.documentElement.lang = currentLanguage;
+const applyDocumentLanguage = () => {
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = ['ar', 'fa', 'he'].includes(currentLanguage) ? 'rtl' : 'ltr';
+};
+applyDocumentLanguage();
 
 const t = (key, vars = {}) => {
   const translated = Object.hasOwn(I18N[currentLanguage], key) ? I18N[currentLanguage][key] : undefined;
@@ -1305,7 +1315,7 @@ const formatDate = (value, dateOnly = false) => {
 const setLanguage = language => {
   currentLanguage = supportedLanguage(language) || 'en';
   writePreference('gnosis-lang', currentLanguage);
-  document.documentElement.lang = currentLanguage;
+  applyDocumentLanguage();
   applyTranslations();
 };
 

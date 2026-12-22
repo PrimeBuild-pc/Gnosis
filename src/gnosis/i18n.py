@@ -1,6 +1,6 @@
 """Small, shared locale whitelist for bot replies and RAG output."""
 
-LANGUAGES = {"en": "English", "it": "Italian", "es": "Spanish", "ru": "Russian", "zh": "Chinese"}
+LANGUAGES = {"en": "English", "it": "Italian", "es": "Spanish", "ru": "Russian", "zh": "Simplified Chinese"}
 
 MESSAGES = {
     "en": {
@@ -86,9 +86,18 @@ MESSAGES = {
 }
 
 
+# Legacy ISO codes and regional variants that map to the one translation we ship.
+_ALIASES = {"iw": "he", "in": "id", "pt": "pt-BR"}
+
+
 def normalize_locale(value: str | None) -> str:
-    language = value.lower().replace("_", "-").split("-", 1)[0] if isinstance(value, str) else "en"
-    return language if language in LANGUAGES else "en"
+    if not isinstance(value, str):
+        return "en"
+    language, *rest = value.lower().replace("_", "-").split("-")
+    code = _ALIASES.get(language, language)
+    if language == "zh" and "hans" not in rest and {"hant", "tw", "hk", "mo"} & set(rest):
+        code = "zh-TW"
+    return code if code in LANGUAGES else "en"
 
 
 def message(key: str, locale: str = "en") -> str:
