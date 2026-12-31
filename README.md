@@ -374,6 +374,30 @@ back up first. Configure workspace mappings and roles: the old global Discord fa
 | Database authentication failed | Existing user's password and DATABASE_URL must match; do not delete the volume |
 | Local model URL unreachable | Container loopback is not the host; check private networking/model service |
 
+## How it works
+
+A background worker collects only authorized sources, indexes them in PostgreSQL with pgvector, and answers with citations to the original messages. Privacy rules are applied before anything is shown or posted.
+
+```mermaid
+flowchart LR
+    subgraph Src["Authorized sources"]
+        D["Discord"]
+        T["Telegram"]
+        R["Reddit"]
+    end
+    Src --> W["Worker and collectors"]
+    W --> P["Pipeline: index with local embeddings"]
+    P -. "optional: tags and knowledge graph" .-> L["Chat model (your key)"]
+    P --> DB[("PostgreSQL and pgvector")]
+    Priv{{"Privacy rules: private channels never collected, excluded channels removed"}} -. "applies to" .-> W
+    DB --> S["Hybrid search"]
+    S --> A["Answer with citations to messages"]
+    A --> Out1["/gnosis commands in Discord"]
+    A --> Out2["Dashboard and Telegram bot"]
+    DB --> G["Digests, public ones only from channels @everyone can view"]
+    G --> Out3["Discord channel, webhook or Telegram chat"]
+```
+
 ## Development and offline checks
 
 ```bash
