@@ -106,7 +106,7 @@ def test_workspace_server_mode_fields_are_validated():
         {"excluded_channel_ids": ["abc"]},
         {"digest_channel_id": "1; DROP"},
         {"digest_frequency": "hourly"},
-        {"digest_locale": "fr"},
+        {"digest_locale": "da"},
     ):
         with pytest.raises(ValidationError):
             WorkspaceInput(name="S", **bad)

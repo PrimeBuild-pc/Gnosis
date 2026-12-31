@@ -341,7 +341,8 @@ def test_invalid_role_id_is_rejected(client):
         ("es-ES", "es"),
         ("ru", "ru"),
         ("zh-Hans", "zh"),
-        ("de", "en"),
+        ("de", "de"),
+        ("da", "en"),
     ],
 )
 def test_chat_forwards_only_supported_locale_and_workspace(client, locale, expected):

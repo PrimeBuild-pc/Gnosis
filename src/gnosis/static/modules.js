@@ -68,6 +68,7 @@ const renderChat = async container => {
   const form = el('form');
   const label = el('label', {text: () => t('chat.question')});
   const textarea = el('textarea');
+  textarea.dir = 'auto';
   textarea.maxLength = 4000;
   textarea.required = true;
   bindLocale(textarea, () => { textarea.placeholder = t('chat.placeholder'); });
@@ -92,11 +93,14 @@ const renderChat = async container => {
         method: 'POST',
         body: JSON.stringify({question: textarea.value, workspace_id: AppState.workspaceId(), locale: currentLanguage}),
       });
-      answer.replaceChildren(el('p', {text: data.answer}));
+      const reply = el('p', {text: data.answer});
+      reply.dir = 'auto';
+      answer.replaceChildren(reply);
       if (data.sources.length) {
         const list = el('ul', {className: 'citation-list'});
         data.sources.forEach(source => {
           const item = el('li');
+          item.dir = 'auto';
           const text = `[${source.id}] ${source.platform} · ${source.community} — ${source.author}`;
           const url = safeSourceURL(source.url);
           if (url) {
@@ -142,7 +146,9 @@ const renderDigests = async container => {
             return digest.workspace_name ? `${period} · ${digest.workspace_name}` : period;
           },
         }));
-        article.append(el('p', {text: digest.markdown}));
+        const body = el('p', {text: digest.markdown});
+        body.dir = 'auto';
+        article.append(body);
         return article;
       }));
     } catch (error) { showError(list, error); }

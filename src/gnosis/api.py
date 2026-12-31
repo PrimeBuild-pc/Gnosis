@@ -19,7 +19,7 @@ from . import envfile
 from .config import Settings, SourceConfig, load_sources, save_sources
 from .db import Database
 from .digest import DigestService, previous_week
-from .i18n import normalize_locale
+from .i18n import LANGUAGES, normalize_locale
 from .llm import LLM, LLMNotConfigured
 from .notify import push_digest
 from .rag import RAG
@@ -122,7 +122,7 @@ class WorkspaceInput(BaseModel):
     excluded_channel_ids: list[str] | None = Field(default=None, max_length=1000)
     digest_channel_id: str | None = None
     digest_frequency: Literal["off", "daily", "weekly"] | None = None
-    digest_locale: Literal["en", "it", "es", "ru", "zh"] | None = None
+    digest_locale: Literal[tuple(LANGUAGES)] | None = None
     member_commands_enabled: bool | None = None
 
     @field_validator("excluded_channel_ids")

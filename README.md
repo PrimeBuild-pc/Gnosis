@@ -33,7 +33,7 @@
 # Gnosis
 
 A private knowledge base for authorized Discord, Telegram, and Reddit content: collection,
-PostgreSQL/pgvector hybrid search, answers with citations, digests, and a multilingual dashboard.
+PostgreSQL/pgvector hybrid search, answers with citations, digests, and a dashboard in 20 languages.
 Python 3.11+, FastAPI, vanilla JavaScript, Docker Compose. In development, MIT license.
 
 ## Before you start: limits and costs
@@ -64,9 +64,13 @@ Python 3.11+, FastAPI, vanilla JavaScript, Docker Compose. In development, MIT l
 
 ## Languages
 
-The dashboard and interactive Discord/Telegram bots support English (`en`), Italian (`it`),
-Spanish (`es`), Russian (`ru`), and Chinese (`zh`), with **English as the default**. The dashboard
-negotiates the browser language on first use and saves an explicit language choice. The request
+The dashboard and interactive Discord/Telegram bots support English (`en`), Tiếng Việt (`vi`), 繁體中文 (`zh-TW`), 简体中文 (`zh`),
+Русский (`ru`), Français (`fr`), Deutsch (`de`), עברית (`he`), 한국어 (`ko`), Español (`es`),
+日本語 (`ja`), Polski (`pl`), Português (Brasil) (`pt-BR`), Türkçe (`tr`), العربية (`ar`),
+Bahasa Indonesia (`id`), Italiano (`it`), فارسی (`fa`), Magyar (`hu`), and Українська (`uk`),
+with **English as the default**. Hebrew, Arabic, and Persian are laid out right to left.
+Discord has no Hebrew, Arabic, or Persian client language, so those three apply to the dashboard and Telegram.
+The dashboard negotiates the browser language on first use and saves an explicit language choice. The request
 locale controls RAG answer generation; changing the interface language does not translate source
 messages. Bots use the supported language from the interaction/user locale, falling back to English.
 
@@ -256,8 +260,8 @@ channel, then follows new messages, edits and deletions live.
 | `/gnosis channels` | Narrows the member's summaries: only the picked channels, all except the picked ones, or all again. It can never add a channel the member cannot read or an administrator excluded. |
 | `/ask`, `/digest`, `/help` | Questions with citations and the latest digest, limited to roles allowed in the dashboard. |
 
-Command descriptions and replies follow the member's Discord language (English, Italian,
-Spanish, Russian, Chinese).
+Command descriptions and replies follow the member's Discord language when it is one of the
+[supported languages](#languages), with English otherwise.
 
 ### Costs: automatic or on demand
 
